@@ -1,6 +1,9 @@
 # VALOPRO-GUIDE — VALORANT Tactical Guide
 
-เว็บไซต์แนะนำสำหรับผู้เล่นใหม่ สร้างด้วย React + TypeScript + Vite + Tailwind CSS v4
+เว็บแอปแบบ Modern Decoupled SPA สำหรับผู้เล่น VALORANT มือใหม่ (โปรเจกต์ CS240 Frontend Development)
+
+**Tech stack:** React 19 · Vite · TypeScript · React Router v7 · Zustand (persist) · TanStack Query v5 · Tailwind CSS v4
+**Data source:** [valorant-api.com](https://valorant-api.com) (Public REST API — ไม่ได้สร้าง API เอง)
 
 ## เริ่มต้นใช้งาน
 
@@ -11,32 +14,46 @@ npm run dev
 
 เปิด URL ที่ Vite แสดงใน Terminal (โดยทั่วไปคือ `http://localhost:5173`)
 
-## ตรวจสอบโปรเจกต์
-
 ```bash
-npm run build
+npm run build         # ตรวจ TypeScript และ build
+npm run sample:data   # ดาวน์โหลดไฟล์ตัวอย่างข้อมูล .json ลงโฟลเดอร์ sample-data/
 ```
 
-## ฟีเจอร์หลัก
+## 5 หน้าหลักตามโจทย์
 
-- สลับภาษาไทย / English ได้จากปุ่มบน Navbar โดยบันทึกภาษาที่เลือกไว้ในเครื่อง
-- หน้า Agents ค้นหาและกรองตามตำแหน่ง พร้อมเอฟเฟกต์ Neon Hover และ Animation เมื่อเปิดรายละเอียด
-- หน้า Agent Detail แสดงภาพตัวละคร สกิล และคำอธิบายที่ล้าง HTML tag / markup แล้ว
-- My Pool บันทึกเอเจนท์ที่ชอบและทีมที่จัดไว้ใน LocalStorage ด้วย Zustand persist
-- Map Advisor แสดงแผนที่ Minimap, จุดวาง Spike และ Attacker / Defender Spawn จาก Callouts API พร้อมพิกัดแปลงตามค่าของแต่ละแผนที่
-- Economy Planner จำลองเครดิตทั้ง 12 รอบ แสดงกรณีชนะ / แพ้ โบนัสคิล โบนัสวาง Spike และคำแนะนำ FULL BUY / HALF BUY / SAVE
-- ธีม Cyberpunk พร้อม Neon Cyan / Magenta accents, grid background, scanline, hover glow และ page transitions
+| หน้า | Route | รายละเอียด |
+|---|---|---|
+| Items | `/` | รายชื่อเอเจนท์ 30 ตัว ค้นหา กรองตามตำแหน่ง ป๊อปอัพสกิลเมื่อชี้เมาส์ |
+| Detail | `/agent/:id` | Dynamic route แสดงสกิลและรายละเอียดของเอเจนท์ |
+| Collection | `/pool` | My Pool: เอเจนท์ที่กดถูกใจ เก็บใน LocalStorage |
+| About | `/about` | ข้อมูลผู้พัฒนา และแหล่งที่มาของ API |
+| Extended | `/maps`, `/weapons` | จัดทีม / แผนที่ (Minimap, Callouts) และคลังอาวุธ + สกิน (21 อาวุธ) |
 
-## API
+หน้าเพิ่มเติม: `/economy` จำลองเครดิต 12 รอบ (เข้าด้วย URL)
 
-- Agents: `https://valorant-api.com/v1/agents?isPlayableCharacter=true&language=th-TH` หรือ `en-US`
-- Weapons: `https://valorant-api.com/v1/weapons?language=th-TH` หรือ `en-US`
-- Maps: `https://valorant-api.com/v1/maps?language=th-TH` หรือ `en-US`
+## สถาปัตยกรรม State
 
-ข้อมูล Callouts และค่าพิกัด Minimap ดึงจาก Maps API โดยตรง ใช้ค่าพิกัด X/Y และตัวคูณ / offset ของ map ในการแปลงตำแหน่งบนภาพ minimap หาก API ไม่ส่งข้อมูลบางจุด หน้าแผนที่จะแสดงข้อความแจ้งว่าไม่มีพิกัด แทนการเดาตำแหน่งเอง
+| | Zustand (Client State) | TanStack Query (Server State) |
+|---|---|---|
+| เก็บอะไร | ID ของเอเจนท์ที่ถูกใจ และ ID ของเอเจนท์ในแต่ละตำแหน่งทีม | ข้อมูลเอเจนท์ อาวุธ แผนที่ จาก API |
+| เก็บที่ไหน | LocalStorage ผ่าน `persist` (`src/stores/useValoStore.ts`) | Query Cache (`staleTime` 5 นาที ถึง 24 ชม. — `src/hooks/useValorant.ts`) |
 
-## หมายเหตุ
+ไม่มีการคัดลอกข้อมูล Object จาก API มาเก็บใน Zustand และไม่มีการใช้ `any`
 
-VALOPRO-GUIDE เป็นโปรเจกต์เพื่อการศึกษา ไม่ได้รับการรับรองหรือสนับสนุนจาก Riot Games ทรัพย์สินเกมและภาพตัวละครเป็นของ Riot Games ข้อมูลราคาอาวุธและกติกาเครดิตอาจเปลี่ยนตามแพตช์ ควรตรวจสอบในเกมก่อนใช้งานจริง
+## โครงสร้างโฟลเดอร์
 
-ก่อนส่งงาน กรุณาใส่ชื่อและรหัสนักศึกษาของสมาชิกในหน้า About ให้ครบถ้วน
+```
+src/
+  components/   AgentCard, ApiState (Loading / Error + Retry), RoundEconomyPlanner
+  data/         members.ts (ข้อมูลผู้พัฒนา), mapAgents.ts, economy.ts
+  hooks/        useValorant.ts (useQuery ทั้งหมด)
+  layouts/      MainLayout (Root Layout + <Outlet />)
+  pages/        AgentListPage, AgentDetailPage, MyPoolPage, MapAdvisorPage, WeaponsPage, EconomyPage, AboutPage
+  stores/       useValoStore.ts (Zustand persist)
+  types/        valorant.ts
+```
+
+## ข้อควรรู้
+
+- VALORANT เป็นเครื่องหมายการค้าของ Riot Games โปรเจกต์นี้เพื่อการศึกษาเท่านั้น
+- คำแนะนำเอเจนท์ต่อแผนที่ใน `src/data/mapAgents.ts` เป็นคำแนะนำทั่วไปสำหรับมือใหม่ ไม่ผูกกับแพตช์ล่าสุด

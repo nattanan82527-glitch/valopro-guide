@@ -1,5 +1,6 @@
 import { ExternalLink, Info, Users } from 'lucide-react';
 import { useLanguage } from '../i18n';
+import { members } from '../data/members';
 
 export default function AboutPage() {
   const { language, text } = useLanguage();
@@ -8,6 +9,7 @@ export default function AboutPage() {
     { label: 'Valorant API — Agents', url: `https://valorant-api.com/v1/agents?isPlayableCharacter=true&language=${apiLanguage}` },
     { label: 'Valorant API — Weapons', url: `https://valorant-api.com/v1/weapons?language=${apiLanguage}` },
     { label: 'Valorant API — Maps', url: `https://valorant-api.com/v1/maps?language=${apiLanguage}` },
+    { label: 'Valorant API — Documentation', url: 'https://dash.valorant-api.com/' },
   ];
 
   return (
@@ -20,21 +22,14 @@ export default function AboutPage() {
       </section>
       <section className="neon-panel rounded-2xl p-6">
         <div className="grid gap-3 sm:grid-cols-3">
-          {[
-            { name: 'นายณัฏฐ์ธนัน วิเชียรกันทา', id: '1680701016' },
-            { name: 'สมหญิง รักเรียน', id: '66000002' },
-            { name: 'สมศักดิ์ ตั้งใจ', id: '66000003' },
-          ].map((member, index) => (
-            <div key={index} className="rounded-xl border border-cyan-200/10 bg-[#121214] p-4">
-              <div className="text-xs text-slate-500">
-                {text(`สมาชิก ${index + 1}`, `Member ${index + 1}`)}
-              </div>
-              <div className="mt-2 font-semibold text-slate-200">
-                {member.name}
-              </div>
-              <div className="mt-1 text-xs text-slate-500">
-                {text(`รหัสนักศึกษา: ${member.id}`, `Student ID: ${member.id}`)}
-              </div>
+          {members.map((member, index) => (
+            <div key={index} className="rounded-xl border border-white/10 bg-[#121214] p-4 text-center">
+              {member.photo ? <img src={member.photo} alt={member.name} className="mx-auto h-24 w-24 rounded-full border-2 border-[#ff4655]/60 object-cover" /> : <div className="mx-auto grid h-24 w-24 place-items-center rounded-full border-2 border-dashed border-white/20 bg-white/5 font-display text-2xl font-bold text-slate-400">{(member.nickname || member.name || '?').charAt(0)}</div>}
+              <div className="mt-3 text-xs text-slate-500">{text(`สมาชิก ${index + 1}`, `Member ${index + 1}`)}</div>
+              <div className="mt-1 font-semibold text-slate-100">{member.name || text('(ยังไม่ระบุชื่อ)', '(name not set)')}</div>
+              <div className="mt-1 text-xs text-slate-400">{text('ชื่อเล่น', 'Nickname')}: {member.nickname || '—'}</div>
+              <div className="mt-1 text-xs text-slate-400">{text('รหัสนักศึกษา', 'Student ID')}: {member.studentId || '—'}</div>
+              <div className="mt-3 rounded-lg bg-[#ff4655]/10 px-3 py-2 text-left text-xs leading-5 text-slate-300"><b className="text-[#ff6f7b]">{text('หน้าที่ความรับผิดชอบ', 'Responsibilities')}:</b> {member.role || '—'}</div>
             </div>
           ))}
 </div>
@@ -43,6 +38,7 @@ export default function AboutPage() {
         <div className="mb-4 flex items-center gap-2"><Info size={18} className="text-cyan-200" /><h2 className="font-display text-xl font-bold text-white">{text('แหล่งข้อมูล API', 'API data sources')}</h2></div>
         <div className="space-y-2">{sources.map((source) => <a key={source.label} href={source.url} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-3 rounded-lg border border-cyan-200/10 bg-[#121214] 
         px-4 py-3 text-sm text-slate-300 transition hover:border-cyan-200/40 hover:text-cyan-100"><span>{source.label}</span><ExternalLink size={14} className="shrink-0 text-slate-500" /></a>)}</div>
+        <p className="mt-4 text-[11px] leading-5 text-slate-500">{text('ข้อมูลและรูปภาพทั้งหมดมาจาก valorant-api.com (Public REST API) VALORANT เป็นเครื่องหมายการค้าของ Riot Games โปรเจกต์นี้เพื่อการศึกษา ไม่เกี่ยวข้องกับ Riot Games', 'All data and images come from valorant-api.com (public REST API). VALORANT is a trademark of Riot Games. Educational project, not affiliated with Riot Games.')}</p>
       </section>
     </div>
   );

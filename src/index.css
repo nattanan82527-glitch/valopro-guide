@@ -67,9 +67,9 @@ button { cursor: pointer; }
 .map-marker-spawn .map-marker-dot { width: 21px; height: 21px; color: #d4d4d8; background: rgba(110, 110, 118, .92); }
 .map-marker-callout .map-marker-dot { width: 8px; height: 8px; border-color: #ff4655; background: #ff4655; box-shadow: 0 0 6px rgba(255,70,85,.6); }
 .map-marker-callout { z-index: 4; }
-.map-marker-callout .map-marker-label { margin-left: 8px; padding: 1px 4px; font-size: 8px; text-transform: uppercase; color: #121214; background: rgba(245,245,245,.92); border-color: transparent; }
+.map-marker-callout .map-marker-label { z-index: 1; margin-left: 8px; padding: 1px 4px; font-size: 8px; text-transform: uppercase; color: #121214; background: rgba(245,245,245,.92); border-color: transparent; }
 .map-marker-label-left { margin-left: 0 !important; transform: translate(calc(-100% - 8px), -50%) !important; }
-.map-marker-label { position: absolute; top: 50%; left: 50%; margin-left: 16px; transform: translateY(-50%); white-space: nowrap; border: 1px solid rgba(255,255,255,.3); border-radius: 5px; background: rgba(10,10,11,.88); padding: 3px 6px; color: #f5f5f5; font-size: 9px; font-weight: 800; letter-spacing: .03em; opacity: .9; }
+.map-marker-label { z-index: 1; position: absolute; top: 50%; left: 50%; margin-left: 16px; transform: translateY(-50%); white-space: nowrap; border: 1px solid rgba(255,255,255,.3); border-radius: 5px; background: rgba(10,10,11,.88); padding: 3px 6px; color: #f5f5f5; font-size: 9px; font-weight: 800; letter-spacing: .03em; opacity: .9; }
 .buy-type { border: 1px solid rgba(255,70,85,.26); background: rgba(255,70,85,.08); color: #ff8a93; }
 
 @keyframes page-enter { from { opacity: 0; transform: translateY(10px); filter: blur(3px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }

@@ -83,6 +83,7 @@ function AgentTipsPanel({ map }: { map: ValorantMap }) {
 function MapTacticalPanel({ map }: { map: ValorantMap }) {
   const { text } = useLanguage();
   const [showLabels, setShowLabels] = useState(true);
+  const [aspect, setAspect] = useState(1);
   const points = useMemo(() => strategicPoints(map), [map]);
   const calloutCount = points.filter((point) => point.type === 'callout').length;
   const sites = points.filter((point) => point.type === 'site');
@@ -90,11 +91,11 @@ function MapTacticalPanel({ map }: { map: ValorantMap }) {
   const fallbackCallouts = (map.callouts ?? []).slice(0, 12);
 
   return (
-    <div className="mt-5 grid gap-5 xl:grid-cols-[1.08fr_.92fr]">
+    <div className="mt-5 grid gap-5">
       <div>
         <div className="mb-2 flex items-center justify-between gap-3"><div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.18em] text-cyan-200"><Crosshair size={14} /> {text('แผนผังจุดสำคัญ', 'Tactical minimap')}</div><button onClick={() => setShowLabels((value) => !value)} className="rounded-md border border-white/10 px-2 py-1 text-[10px] font-semibold text-slate-300 transition hover:border-[#ff4655]/50">{showLabels ? text(`ซ่อนชื่อจุด (${calloutCount})`, `Hide callout names (${calloutCount})`) : text(`แสดงชื่อจุด (${calloutCount})`, `Show callout names (${calloutCount})`)}</button></div>
-        <div className="relative mx-auto aspect-square w-full max-w-[540px] overflow-hidden rounded-2xl border border-cyan-200/20 bg-[#09090a] shadow-[0_0_35px_rgba(255,70,85,.08)]">
-          {map.displayIcon || map.listViewIcon ? <img src={map.displayIcon || map.listViewIcon || ''} alt={`${map.displayName} minimap`} className="absolute inset-0 h-full w-full object-contain" /> : <div className="absolute inset-0 grid place-items-center text-sm text-slate-500">{text('ไม่มีภาพ Minimap', 'Minimap unavailable')}</div>}
+        <div style={{ aspectRatio: aspect }} className="relative mx-auto w-full max-w-[880px] overflow-hidden rounded-2xl border border-cyan-200/20 bg-[#09090a] shadow-[0_0_35px_rgba(255,70,85,.08)]">
+          {map.displayIcon || map.listViewIcon ? <img src={map.displayIcon || map.listViewIcon || ''} alt={`${map.displayName} minimap`} className="absolute inset-0 h-full w-full object-contain" onLoad={(event) => { const { naturalWidth, naturalHeight } = event.currentTarget; if (naturalWidth && naturalHeight) setAspect(naturalWidth / naturalHeight); }} /> : <div className="absolute inset-0 grid place-items-center text-sm text-slate-500">{text('ไม่มีภาพ Minimap', 'Minimap unavailable')}</div>}
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgba(0,0,0,.14),transparent_30%,rgba(0,0,0,.1))]" />
           {points.map((point, index) => (
             <div key={`${point.label}-${index}`} className={`map-marker map-marker-${point.type} group`} style={{ left: `${point.x}%`, top: `${point.y}%` }} title={point.label}>
@@ -107,7 +108,7 @@ function MapTacticalPanel({ map }: { map: ValorantMap }) {
       </div>
 
       <div className="space-y-4">
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
+        <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded-xl border border-cyan-200/15 bg-[#17181b] p-4">
             <div className="mb-3 flex items-center gap-2 text-sm font-bold text-cyan-100"><Target size={16} /> {text('จุดวาง Spike', 'Spike sites')}</div>
             {sites.length > 0 ? <div className="grid grid-cols-2 gap-2">{sites.map((point, index) => <div key={`${point.label}-${index}`} className="rounded-lg border border-rose-300/15 bg-rose-400/[0.06] p-3"><div className="font-display text-xl font-bold text-rose-200">{point.label}</div><div className="mt-1 text-[10px] text-slate-500">{text('ตำแหน่งโจมตี / ป้องกัน', 'Plant and retake area')}</div></div>)}</div> : <p className="text-xs leading-6 text-slate-500">{text('API ยังไม่มีพิกัดจุดวาง Spike สำหรับแผนที่นี้', 'The API does not provide site coordinates for this map.')}</p>}
@@ -143,7 +144,7 @@ export default function MapAdvisorPage() {
   const clearTeam = useValoStore((state) => state.clearTeam);
   const { text } = useLanguage();
   const [selectedMapId, setSelectedMapId] = useState('');
-  const hasMinimap = (map: ValorantMap) => Boolean((map.displayIcon || map.listViewIcon) && (map.callouts?.length ?? 0) > 0);
+  const hasMinimap = (map: ValorantMap) => Boolean(map.tacticalDescription && (map.displayIcon || map.listViewIcon) && (map.callouts?.length ?? 0) > 0);
   const mainMaps = maps.filter(hasMinimap);
   const otherMaps = maps.filter((map) => !hasMinimap(map));
   const selectedMap = maps.find((map) => map.uuid === selectedMapId) ?? maps[0];
@@ -167,10 +168,10 @@ export default function MapAdvisorPage() {
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-3"><h2 className="font-display text-xl font-bold text-white">{text('แผนที่ในเกม', 'Game maps')}</h2><span className="text-[10px] text-slate-500">{text('แผนที่หลักอยู่ก่อน · กดเพื่อสลับ', 'Main maps first · tap to switch')}</span></div>
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">{mainMaps.map((map) => { const active = map.uuid === selectedMap?.uuid; return <button key={map.uuid} onClick={() => setSelectedMapId(map.uuid)} aria-pressed={active} className={`group overflow-hidden rounded-xl border bg-[#1a1b1e] text-left transition ${active ? 'border-[#ff4655] shadow-[0_0_18px_rgba(255,70,85,.3)]' : 'border-white/10 hover:border-[#ff4655]/50'}`}><img src={map.listViewIcon ?? map.splash ?? ''} alt="" className={`h-16 w-full object-cover transition ${active ? 'opacity-100' : 'opacity-60 group-hover:opacity-100'}`} /><div className={`px-2 py-1.5 text-[11px] font-semibold ${active ? 'text-white' : 'text-slate-300'}`}>{map.displayName}</div></button>; })}</div>
-          {otherMaps.length > 0 && <details className="rounded-xl border border-white/10 bg-[#17181b] p-3"><summary className="cursor-pointer text-xs font-semibold text-slate-400">{text(`แผนที่อื่นที่ไม่มี Minimap (${otherMaps.length})`, `Other maps without minimap data (${otherMaps.length})`)}</summary><div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">{otherMaps.map((map) => { const active = map.uuid === selectedMap?.uuid; return <button key={map.uuid} onClick={() => setSelectedMapId(map.uuid)} aria-pressed={active} className={`group overflow-hidden rounded-xl border bg-[#1a1b1e] text-left transition ${active ? 'border-[#ff4655] shadow-[0_0_18px_rgba(255,70,85,.3)]' : 'border-white/10 hover:border-[#ff4655]/50'}`}><img src={map.listViewIcon ?? map.splash ?? ''} alt="" className={`h-16 w-full object-cover transition ${active ? 'opacity-100' : 'opacity-60 group-hover:opacity-100'}`} /><div className={`px-2 py-1.5 text-[11px] font-semibold ${active ? 'text-white' : 'text-slate-300'}`}>{map.displayName}</div></button>; })}</div></details>}
+          {otherMaps.length > 0 && <details className="rounded-xl border border-white/10 bg-[#17181b] p-3"><summary className="cursor-pointer text-xs font-semibold text-slate-400">{text(`แผนที่โหมด Custom (${otherMaps.length})`, `Custom mode maps (${otherMaps.length})`)}</summary><div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">{otherMaps.map((map) => { const active = map.uuid === selectedMap?.uuid; return <button key={map.uuid} onClick={() => setSelectedMapId(map.uuid)} aria-pressed={active} className={`group overflow-hidden rounded-xl border bg-[#1a1b1e] text-left transition ${active ? 'border-[#ff4655] shadow-[0_0_18px_rgba(255,70,85,.3)]' : 'border-white/10 hover:border-[#ff4655]/50'}`}><img src={map.listViewIcon ?? map.splash ?? ''} alt="" className={`h-16 w-full object-cover transition ${active ? 'opacity-100' : 'opacity-60 group-hover:opacity-100'}`} /><div className={`px-2 py-1.5 text-[11px] font-semibold ${active ? 'text-white' : 'text-slate-300'}`}>{map.displayName}</div></button>; })}</div></details>}
           {selectedMap && <article className="neon-panel overflow-hidden rounded-2xl">
             <div className="relative h-64 sm:h-80"><img src={selectedMap.splash ?? selectedMap.listViewIcon ?? ''} alt={selectedMap.displayName} className="h-full w-full object-cover" /><div className="absolute inset-0 bg-gradient-to-t from-[#0e0e10] via-[#0e0e10]/15 to-transparent" /><div className="absolute bottom-4 left-5"><div className="text-xs font-bold uppercase tracking-widest text-cyan-200">Battlefield // {text('พื้นที่ปฏิบัติการ', 'Combat zone')}</div><h3 className="font-display text-3xl font-bold text-white">{selectedMap.displayName}</h3>{selectedMap.coordinates && <div className="mt-1 text-xs text-slate-300">{selectedMap.coordinates}</div>}</div></div>
-            <div className="p-5"><p className="text-sm leading-7 text-slate-300">{selectedMap.narrativeDescription || selectedMap.tacticalDescription || text('เลือกแผนที่เพื่อดูรายละเอียดและเตรียมแผนก่อนเริ่มเกม', 'Select a map to review the layout before the match.')}</p><MapTacticalPanel map={selectedMap} /></div>
+            <div className="p-5"><p className="text-sm leading-7 text-slate-300">{selectedMap.narrativeDescription || selectedMap.tacticalDescription || text('เลือกแผนที่เพื่อดูรายละเอียดและเตรียมแผนก่อนเริ่มเกม', 'Select a map to review the layout before the match.')}</p><MapTacticalPanel key={selectedMap.uuid} map={selectedMap} /></div>
           </article>}
         </div>
 

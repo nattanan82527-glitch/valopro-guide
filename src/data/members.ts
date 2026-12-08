@@ -10,7 +10,7 @@ export interface Member {
 
 // TODO: fill in every member before submitting. Put photos in public/members/ and set `photo`.
 export const members: Member[] = [
-  { name: 'นายณัฏฐ์ธนัน วิเชียรกันทา', nickname: '', studentId: '1680701016', role: '', photo: '' },
-  { name: '', nickname: '', studentId: '', role: '', photo: '' },
-  { name: '', nickname: '', studentId: '', role: '', photo: '' },
+  { name: 'นายณัฏฐ์ธนัน วิเชียรกันทา', nickname: '', studentId: '1680701016', role: '', photo: '/members/member1.jpg' },
+  { name: '', nickname: '', studentId: '', role: '', photo: '/members/member2.jpg' },
+  { name: '', nickname: '', studentId: '', role: '', photo: '/members/member3.jpg' },
 ];

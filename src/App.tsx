@@ -5,6 +5,7 @@ import AgentDetailPage from './pages/AgentDetailPage';
 import MyPoolPage from './pages/MyPoolPage';
 import MapAdvisorPage from './pages/MapAdvisorPage';
 import AboutPage from './pages/AboutPage';
+import WeaponsPage from './pages/WeaponsPage';
 import EconomyPage from './pages/EconomyPage';
 import { useLanguage } from './i18n';
 
@@ -21,6 +22,7 @@ const router = createBrowserRouter([
       { index: true, element: <AgentListPage /> },
       { path: 'agent/:id', element: <AgentDetailPage /> },
       { path: 'pool', element: <MyPoolPage /> },
+      { path: 'weapons', element: <WeaponsPage /> },
       { path: 'maps', element: <MapAdvisorPage /> },
       { path: 'economy', element: <EconomyPage /> },
       { path: 'about', element: <AboutPage /> },

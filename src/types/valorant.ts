@@ -56,3 +56,17 @@ export interface ValorantMap {
   yScalarToAdd?: number;
   callouts?: MapCallout[];
 }
+
+export interface WeaponChroma { uuid: string; displayName: string; displayIcon?: string | null; fullRender?: string | null; swatch?: string | null; streamedVideo?: string | null }
+export interface WeaponSkinLevel { uuid: string; displayName?: string | null; displayIcon?: string | null; streamedVideo?: string | null }
+export interface WeaponSkin { uuid: string; displayName: string; displayIcon?: string | null; chromas: WeaponChroma[]; levels: WeaponSkinLevel[] }
+export interface DamageRange { rangeStartMeters: number; rangeEndMeters: number; headDamage: number; bodyDamage: number; legDamage: number }
+export interface Weapon {
+  uuid: string;
+  displayName: string;
+  category: string;
+  displayIcon: string;
+  weaponStats?: { fireRate: number; magazineSize: number; equipTimeSeconds: number; reloadTimeSeconds: number; damageRanges: DamageRange[] } | null;
+  shopData?: { cost: number; categoryText: string } | null;
+  skins: WeaponSkin[];
+}

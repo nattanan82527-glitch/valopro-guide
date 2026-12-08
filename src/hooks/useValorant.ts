@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import type { Agent, ApiResponse, ValorantMap } from '../types/valorant';
+import type { Agent, ApiResponse, ValorantMap, Weapon } from '../types/valorant';
 import { useLanguage } from '../i18n';
 
 const API_BASE = 'https://valorant-api.com/v1';
@@ -57,6 +57,20 @@ export function useMaps() {
       return result.data
         .filter((map) => map.displayName && map.splash)
         .sort((a, b) => a.displayName.localeCompare(b.displayName, language));
+    },
+    staleTime: 1000 * 60 * 60 * 24,
+    retry: 1,
+  });
+}
+
+export function useWeapons() {
+  const { language } = useLanguage();
+  const apiLanguage = language === 'th' ? 'th-TH' : 'en-US';
+  return useQuery({
+    queryKey: ['valorant', 'weapons', apiLanguage],
+    queryFn: async () => {
+      const result = await requestApi<ApiResponse<Weapon[]>>(`${API_BASE}/weapons?language=${apiLanguage}`);
+      return result.data;
     },
     staleTime: 1000 * 60 * 60 * 24,
     retry: 1,

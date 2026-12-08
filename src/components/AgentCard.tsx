@@ -40,7 +40,7 @@ export default function AgentCard({ agent }: AgentCardProps) {
       </Link>
       <button
         onClick={() => toggleSaved(agent.uuid)}
-        aria-label={isSaved ? text(`นำ ${agent.displayName} ออกจากรายการโปรด`, `Remove ${agent.displayName} from favorites`) : text(`บันทึก ${agent.displayName}`, `Save ${agent.displayName}`)}
+        aria-label={isSaved ? text(`นำ ${agent.displayName} ออกจากรายการโปรด`, `Remove ${agent.displayName} from favorites`) : text(`กดถูกใจ ${agent.displayName}`, `Like ${agent.displayName}`)}
         className={`absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur transition hover:scale-110 ${isSaved ? 'border-[#ff4655]/60 bg-[#ff4655] text-white shadow-[0_0_18px_rgba(255,70,85,.45)]' : 'border-cyan-100/25 bg-[#0e0e10]/80 text-slate-300 hover:border-cyan-200 hover:text-cyan-100'}`}
       >
         <Heart size={16} fill={isSaved ? 'currentColor' : 'none'} />

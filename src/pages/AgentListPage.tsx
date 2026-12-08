@@ -38,10 +38,10 @@ export default function AgentListPage() {
         <div className="relative z-10 max-w-3xl">
           <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-cyan-200"><Sparkles size={14} /> {text('ยินดีต้อนรับสู่ Protocol', 'Welcome to the Protocol')}</div>
           <h1 className="font-display text-3xl font-bold leading-tight text-white sm:text-5xl">{text('รู้จักเอเจนท์', 'Know your agent')}<br /><span className="neon-cyan">{text('ก่อนลงสนามจริง', 'before entering the battlefield')}</span></h1>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">{text('รวมข้อมูลตัวละคร ตำแหน่ง และสกิลภาษาไทย พร้อมบันทึกเอเจนท์ที่ชอบและจัดทีมสำหรับแผนที่ต่าง ๆ', 'Explore agent roles and abilities, save your favorites, and build a squad for every map.')}</p>
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">{text('รวมข้อมูลตัวละคร ตำแหน่ง และสกิลภาษาไทย พร้อมกดถูกใจเอเจนท์ที่ชอบและจัดทีมสำหรับแผนที่ต่าง ๆ', 'Explore agent roles and abilities, save your favorites, and build a squad for every map.')}</p>
           <div className="mt-6 flex flex-wrap gap-6 text-xs text-slate-400">
             <span><b className="font-display text-2xl text-white">{agents.length || '—'}</b><br />{text('เอเจนท์', 'Agents')}</span>
-            <span><b className="font-display text-2xl text-white">{savedIds.length}</b><br />{text('บันทึกไว้', 'Saved')}</span>
+            <span><b className="font-display text-2xl text-white">{savedIds.length}</b><br />{text('ถูกใจ', 'Liked')}</span>
             <span><b className="font-display text-2xl text-white">{coveredRoles}/4</b><br />{text('ตำแหน่งที่ครอบคลุม', 'Roles covered')}</span>
           </div>
         </div>
@@ -49,11 +49,11 @@ export default function AgentListPage() {
 
       <section>
         <div className="mb-5 flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
-          <div><div className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">Agent database / 01</div><h2 className="mt-1 font-display text-2xl font-bold text-white">{text('เลือกเอเจนท์ของคุณ', 'Choose your agent')}</h2><p className="mt-1 text-xs text-slate-500">{text('ค้นหาตามชื่อ เลือกตามตำแหน่ง หรือกรองเฉพาะตัวที่บันทึกไว้', 'Search by name, filter by role, or show saved agents only.')}</p></div>
+          <div><div className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">Agent database / 01</div><h2 className="mt-1 font-display text-2xl font-bold text-white">{text('เลือกเอเจนท์ของคุณ', 'Choose your agent')}</h2><p className="mt-1 text-xs text-slate-500">{text('ค้นหาตามชื่อ เลือกตามตำแหน่ง หรือกรองเฉพาะตัวที่ถูกใจ', 'Search by name, filter by role, or show liked agents only.')}</p></div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <label className="relative min-w-0 sm:w-64"><Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={text('ค้นหาชื่อตัวละคร...', 'Search agents...')} className="w-full rounded-lg border border-cyan-200/15 bg-[#17181b] py-2.5 pl-9 pr-3 text-sm text-white outline-none transition focus:border-cyan-200/60 focus:shadow-[0_0_16px_rgba(255,70,85,.12)]" /></label>
             <label className="flex items-center gap-2 rounded-lg border border-cyan-200/15 bg-[#17181b] px-3 py-2.5 text-sm text-slate-300"><SlidersHorizontal size={15} className="text-cyan-200/70" /><select value={role} onChange={(event) => setRole(event.target.value)} className="bg-transparent outline-none">{roles.map((item) => <option key={item.value} value={item.value} className="bg-[#1a1b1e]">{item.label}</option>)}</select></label>
-            <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-cyan-200/15 bg-[#17181b] px-3 py-2.5 text-xs text-slate-300"><input type="checkbox" checked={savedOnly} onChange={(event) => setSavedOnly(event.target.checked)} className="accent-cyan-300" /> {text('เฉพาะที่บันทึก', 'Saved only')}</label>
+            <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-cyan-200/15 bg-[#17181b] px-3 py-2.5 text-xs text-slate-300"><input type="checkbox" checked={savedOnly} onChange={(event) => setSavedOnly(event.target.checked)} className="accent-cyan-300" /> {text('เฉพาะที่ถูกใจ', 'Liked only')}</label>
           </div>
         </div>
 

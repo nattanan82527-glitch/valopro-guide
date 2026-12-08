@@ -36,7 +36,7 @@ export default function AgentDetailPage() {
             <p className="mt-4 text-sm leading-7 text-slate-300">{humanizeAbilityDescription(agent.description, language)}</p>
             <p className="mt-4 border-l-2 border-cyan-300 pl-3 text-sm leading-6 text-slate-200">{getRoleDescription(role, language)}</p>
             <button onClick={() => toggleSaved(agent.uuid)} className={`mt-6 inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold transition hover:-translate-y-0.5 ${isSaved ? 'bg-[#ff4655] text-white shadow-[0_0_20px_rgba(255,70,85,.3)]' : 'border border-cyan-200/30 bg-cyan-200/[0.07] text-cyan-50 hover:border-cyan-200/70 hover:shadow-[0_0_20px_rgba(255,70,85,.12)]'}`}>
-              <Heart size={16} fill={isSaved ? 'currentColor' : 'none'} /> {isSaved ? text('บันทึกไว้แล้ว', 'Saved to My Pool') : text('บันทึกลง My Pool', 'Save to My Pool')}
+              <Heart size={16} fill={isSaved ? 'currentColor' : 'none'} /> {isSaved ? text('ถูกใจแล้ว', 'Liked (in My Pool)') : text('ถูกใจ (เพิ่มลง My Pool)', 'Like (add to My Pool)')}
             </button>
           </div>
           <div className="hidden h-full items-end justify-center sm:flex">

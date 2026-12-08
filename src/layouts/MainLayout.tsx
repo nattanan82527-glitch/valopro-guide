@@ -1,12 +1,13 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Crosshair, Heart, Languages, Map, Menu, Users, Wallet, X, Radio } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLanguage } from '../i18n';
 
 export default function MainLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { language, setLanguage, text } = useLanguage();
   const location = useLocation();
+  useEffect(() => { window.scrollTo({ top: 0 }); }, [location.pathname]);
   const links = [
     { to: '/', label: text('เอเจนท์', 'Agents'), icon: Crosshair, end: true },
     { to: '/pool', label: 'My Pool', icon: Heart },
@@ -24,7 +25,7 @@ export default function MainLayout() {
       <header className="sticky top-0 z-50 border-b border-cyan-300/15 bg-[#0c0c0e]/85 backdrop-blur-2xl">
         <div className="header-scanline" />
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-          <NavLink to="/" className="group flex min-w-0 items-center gap-3" onClick={() => setMenuOpen(false)}>
+          <NavLink to="/" className="group flex min-w-0 items-center gap-3" onClick={() => { setMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
             <div className="brand-emblem flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-display text-xl font-bold text-white">V</div>
             <div className="min-w-0"><div className="truncate font-display text-lg font-bold tracking-wide text-white">VALO<span className="text-cyan-300">PRO</span><span className="text-[#ff5368]"> GUIDE</span></div><div className="flex items-center gap-1.5 text-[9px] uppercase tracking-[0.2em] text-cyan-100/45"><Radio size={9} className="text-cyan-300" /> Beginner tactical database</div></div>
           </NavLink>

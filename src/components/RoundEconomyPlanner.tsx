@@ -103,15 +103,15 @@ export default function RoundEconomyPlanner() {
         </div>
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <span className="text-sm text-slate-400">{text('ฝั่งที่เล่น:', 'Side:')}</span>
-          <button onClick={() => setSide('attack')} className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${side === 'attack' ? 'bg-cyan-300/20 text-cyan-100 ring-1 ring-cyan-200/40' : 'bg-[#080f1d] text-slate-400 hover:text-white'}`}>{text('โจมตี', 'Attack')}</button>
-          <button onClick={() => setSide('defense')} className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${side === 'defense' ? 'bg-cyan-300/20 text-cyan-100 ring-1 ring-cyan-200/40' : 'bg-[#080f1d] text-slate-400 hover:text-white'}`}>{text('ป้องกัน', 'Defense')}</button>
+          <button onClick={() => setSide('attack')} className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${side === 'attack' ? 'bg-cyan-300/20 text-cyan-100 ring-1 ring-cyan-200/40' : 'bg-[#121214] text-slate-400 hover:text-white'}`}>{text('โจมตี', 'Attack')}</button>
+          <button onClick={() => setSide('defense')} className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${side === 'defense' ? 'bg-cyan-300/20 text-cyan-100 ring-1 ring-cyan-200/40' : 'bg-[#121214] text-slate-400 hover:text-white'}`}>{text('ป้องกัน', 'Defense')}</button>
           <span className="text-xs text-slate-500">{text('เริ่มต้นรอบ 1 ที่ 800 เครดิต · เงินสูงสุด 9,000 เครดิต · ค่าเริ่มต้นตั้งผลเป็นชนะเพื่อให้เห็นตัวอย่าง', 'Round 1 starts at 800 credits · 9,000 credit cap · Default results are set to wins as an example.')}</span>
         </div>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {CREDIT_RULES.map((rule) => (
-          <div key={rule.label} className="rounded-xl border border-cyan-200/10 bg-[#101a2c]/85 p-4">
+          <div key={rule.label} className="rounded-xl border border-cyan-200/10 bg-[#1a1b1e]/85 p-4">
             <div className="flex items-center justify-between gap-2"><span className="text-sm font-semibold text-slate-200">{text(rule.label, rule.labelEn)}</span><b className="font-display text-lg text-cyan-200">{rule.value}</b></div>
             <p className="mt-1 text-xs leading-5 text-slate-500">{text(rule.detail, rule.detailEn)}</p>
           </div>
@@ -124,7 +124,7 @@ export default function RoundEconomyPlanner() {
           const suggested = loadoutAdvice(round.startCredits, round.roundNumber, round.isBonusRound, language);
           const buyType = getBuyType(round.startCredits, round.roundNumber, round.isBonusRound);
           return (
-            <article key={round.roundNumber} className="overflow-hidden rounded-2xl border border-cyan-200/12 bg-[#101a2c]">
+            <article key={round.roundNumber} className="overflow-hidden rounded-2xl border border-cyan-200/12 bg-[#1a1b1e]">
               <div className="flex flex-col gap-3 border-b border-cyan-200/10 bg-cyan-200/[0.025] p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
                 <div className="flex items-center gap-3">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-cyan-200/20 bg-cyan-300/10 font-display text-xl font-bold text-cyan-100">{String(round.roundNumber).padStart(2, '0')}</div>
@@ -151,23 +151,23 @@ export default function RoundEconomyPlanner() {
                   <div className="grid gap-3 sm:grid-cols-2">
                     <label className="block">
                       <span className="mb-1.5 block text-xs font-semibold text-slate-400">{text('เงินที่ใช้ซื้อในรอบนี้', 'Credits spent this round')}</span>
-                      <input type="number" min={0} max={round.startCredits} value={round.spend} onChange={(event) => updateRound(index, { spend: Math.min(round.startCredits, Math.max(0, Number(event.target.value) || 0)) })} className="w-full rounded-lg border border-cyan-200/15 bg-[#080f1d] px-3 py-2.5 text-sm text-white outline-none focus:border-cyan-200/60" />
+                      <input type="number" min={0} max={round.startCredits} value={round.spend} onChange={(event) => updateRound(index, { spend: Math.min(round.startCredits, Math.max(0, Number(event.target.value) || 0)) })} className="w-full rounded-lg border border-cyan-200/15 bg-[#121214] px-3 py-2.5 text-sm text-white outline-none focus:border-cyan-200/60" />
                     </label>
                     <label className="block">
                       <span className="mb-1.5 block text-xs font-semibold text-slate-400">{text('จำนวนคิลในรอบนี้ (0–5)', 'Kills this round (0–5)')}</span>
-                      <select value={round.config.kills} onChange={(event) => updateRound(index, { kills: Number(event.target.value) })} className="w-full rounded-lg border border-cyan-200/15 bg-[#080f1d] px-3 py-2.5 text-sm text-white outline-none focus:border-cyan-200/60">
+                      <select value={round.config.kills} onChange={(event) => updateRound(index, { kills: Number(event.target.value) })} className="w-full rounded-lg border border-cyan-200/15 bg-[#121214] px-3 py-2.5 text-sm text-white outline-none focus:border-cyan-200/60">
                         {[0, 1, 2, 3, 4, 5].map((kills) => <option key={kills} value={kills}>{language === 'th' ? `${kills} คิล (+${(kills * 200).toLocaleString()} เครดิต)` : `${kills} kills (+${(kills * 200).toLocaleString()} credits)`}</option>)}
                       </select>
                     </label>
                   </div>
 
                   {side === 'attack' ? (
-                    <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-white/10 bg-[#080f1d]/75 p-3 text-sm text-slate-300">
+                    <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-white/10 bg-[#121214]/75 p-3 text-sm text-slate-300">
                       <input type="checkbox" checked={round.config.planted} onChange={(event) => updateRound(index, { planted: event.target.checked })} className="mt-0.5 accent-cyan-300" />
                       <span><b className="block text-slate-100">{text('ทีมวาง Spike สำเร็จ', 'Team plants the Spike')}</b><span className="text-xs text-slate-500">{text('ทุกคนฝั่งบุกได้เพิ่ม 300 เครดิต แม้รอบนั้นจะแพ้', 'Every attacker gains 300 credits, even if the round is lost.')}</span></span>
                     </label>
                   ) : (
-                    <div className="rounded-lg border border-white/10 bg-[#080f1d]/75 p-3 text-xs leading-5 text-slate-500">{text('ฝั่งป้องกันไม่ได้รับโบนัสวาง Spike (+300) โบนัสนี้ให้เฉพาะผู้เล่นฝั่งโจมตี', 'Defenders do not receive the +300 Spike plant bonus. It is awarded to attackers only.')}</div>
+                    <div className="rounded-lg border border-white/10 bg-[#121214]/75 p-3 text-xs leading-5 text-slate-500">{text('ฝั่งป้องกันไม่ได้รับโบนัสวาง Spike (+300) โบนัสนี้ให้เฉพาะผู้เล่นฝั่งโจมตี', 'Defenders do not receive the +300 Spike plant bonus. It is awarded to attackers only.')}</div>
                   )}
 
                   <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-amber-400/20 bg-amber-400/[0.04] p-3 text-sm text-slate-300">
@@ -178,8 +178,8 @@ export default function RoundEconomyPlanner() {
                   <div>
                     <div className="mb-2 text-xs font-bold text-slate-400">{text('เลือกผลการแข่งขันจริง เพื่อคำนวณรอบถัดไป', 'Select the actual result to calculate the next round')}</div>
                     <div className="grid grid-cols-2 gap-2">
-                      <button onClick={() => updateRound(index, { result: 'win' })} className={`flex items-center justify-center gap-2 rounded-lg border px-3 py-3 text-sm font-bold transition ${selectedWin ? 'border-emerald-400/50 bg-emerald-400/15 text-emerald-200' : 'border-white/10 bg-[#080f1d] text-slate-400 hover:border-emerald-400/30'}`}><Check size={15} /> {text('ชนะ', 'Win')}</button>
-                      <button onClick={() => updateRound(index, { result: 'loss' })} className={`flex items-center justify-center gap-2 rounded-lg border px-3 py-3 text-sm font-bold transition ${!selectedWin ? 'border-rose-400/50 bg-rose-400/15 text-rose-200' : 'border-white/10 bg-[#080f1d] text-slate-400 hover:border-rose-400/30'}`}><TrendingDown size={15} /> {text('แพ้', 'Loss')}</button>
+                      <button onClick={() => updateRound(index, { result: 'win' })} className={`flex items-center justify-center gap-2 rounded-lg border px-3 py-3 text-sm font-bold transition ${selectedWin ? 'border-emerald-400/50 bg-emerald-400/15 text-emerald-200' : 'border-white/10 bg-[#121214] text-slate-400 hover:border-emerald-400/30'}`}><Check size={15} /> {text('ชนะ', 'Win')}</button>
+                      <button onClick={() => updateRound(index, { result: 'loss' })} className={`flex items-center justify-center gap-2 rounded-lg border px-3 py-3 text-sm font-bold transition ${!selectedWin ? 'border-rose-400/50 bg-rose-400/15 text-rose-200' : 'border-white/10 bg-[#121214] text-slate-400 hover:border-rose-400/30'}`}><TrendingDown size={15} /> {text('แพ้', 'Loss')}</button>
                     </div>
                     <p className="mt-2 text-[11px] leading-5 text-slate-500">{text('ปุ่มนี้มีผลกับยอดเงินตั้งต้นของรอบถัดไปเท่านั้น การ์ดด้านขวายังแสดงผลลัพธ์ให้เทียบทั้งสองกรณี', 'This selection changes the next round’s starting credits. Both win and loss projections remain visible for comparison.')}</p>
                   </div>

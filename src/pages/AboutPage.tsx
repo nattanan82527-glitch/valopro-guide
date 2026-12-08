@@ -25,7 +25,7 @@ export default function AboutPage() {
             { name: 'สมหญิง รักเรียน', id: '66000002' },
             { name: 'สมศักดิ์ ตั้งใจ', id: '66000003' },
           ].map((member, index) => (
-            <div key={index} className="rounded-xl border border-cyan-200/10 bg-[#080f1d] p-4">
+            <div key={index} className="rounded-xl border border-cyan-200/10 bg-[#121214] p-4">
               <div className="text-xs text-slate-500">
                 {text(`สมาชิก ${index + 1}`, `Member ${index + 1}`)}
               </div>
@@ -41,7 +41,7 @@ export default function AboutPage() {
       </section>
       <section className="neon-panel rounded-2xl p-6">
         <div className="mb-4 flex items-center gap-2"><Info size={18} className="text-cyan-200" /><h2 className="font-display text-xl font-bold text-white">{text('แหล่งข้อมูล API', 'API data sources')}</h2></div>
-        <div className="space-y-2">{sources.map((source) => <a key={source.label} href={source.url} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-3 rounded-lg border border-cyan-200/10 bg-[#080f1d] 
+        <div className="space-y-2">{sources.map((source) => <a key={source.label} href={source.url} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-3 rounded-lg border border-cyan-200/10 bg-[#121214] 
         px-4 py-3 text-sm text-slate-300 transition hover:border-cyan-200/40 hover:text-cyan-100"><span>{source.label}</span><ExternalLink size={14} className="shrink-0 text-slate-500" /></a>)}</div>
       </section>
     </div>

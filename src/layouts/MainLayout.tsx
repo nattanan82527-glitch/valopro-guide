@@ -18,10 +18,10 @@ export default function MainLayout() {
   const toggleLanguage = () => setLanguage(language === 'th' ? 'en' : 'th');
 
   return (
-    <div className="cyber-shell min-h-screen text-[#e9f4ff]">
+    <div className="cyber-shell min-h-screen text-[#f3f3f3]">
       <div className="ambient-orb ambient-orb-cyan" />
       <div className="ambient-orb ambient-orb-red" />
-      <header className="sticky top-0 z-50 border-b border-cyan-300/15 bg-[#070b16]/85 backdrop-blur-2xl">
+      <header className="sticky top-0 z-50 border-b border-cyan-300/15 bg-[#0c0c0e]/85 backdrop-blur-2xl">
         <div className="header-scanline" />
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <NavLink to="/" className="group flex min-w-0 items-center gap-3" onClick={() => setMenuOpen(false)}>
@@ -44,7 +44,7 @@ export default function MainLayout() {
             </button>
           </div>
         </div>
-        {menuOpen && <nav className="border-t border-cyan-300/15 bg-[#090f1d] px-4 py-3 xl:hidden">
+        {menuOpen && <nav className="border-t border-cyan-300/15 bg-[#111113] px-4 py-3 xl:hidden">
           <div className="mx-auto grid max-w-7xl grid-cols-2 gap-2 sm:grid-cols-3">
             {links.map(({ to, label, icon: Icon, end }) => (
               <NavLink key={to} to={to} end={end} onClick={() => setMenuOpen(false)} className={({ isActive }) => `flex items-center gap-2 rounded-lg px-3 py-3 text-sm font-semibold ${isActive ? 'bg-cyan-300/10 text-cyan-100' : 'text-slate-400 hover:bg-white/5 hover:text-white'}`}>
@@ -59,7 +59,7 @@ export default function MainLayout() {
         <div key={location.pathname} className="page-transition"><Outlet /></div>
       </main>
 
-      <footer className="relative z-10 border-t border-cyan-300/10 bg-[#060914]/90">
+      <footer className="relative z-10 border-t border-cyan-300/10 bg-[#0a0a0b]/90">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <span><b className="font-display tracking-wider text-cyan-100">VALOPRO-GUIDE</b> · {text('คู่มือ VALORANT สำหรับผู้เล่นใหม่', 'A VALORANT starter tactical guide')}</span>
           <span>{text('ข้อมูลเอเจนท์และแผนที่จาก Valorant API · โปรเจกต์เพื่อการศึกษา', 'Agents and maps powered by Valorant API · Educational project')} · Not affiliated with Riot Games</span>

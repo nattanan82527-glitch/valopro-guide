@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Search, SlidersHorizontal, Sparkles, Crosshair, Star } from 'lucide-react';
+import { Search, SlidersHorizontal, Sparkles } from 'lucide-react';
 import AgentCard from '../components/AgentCard';
 import { ErrorState, LoadingState } from '../components/ApiState';
 import { useAgents } from '../hooks/useValorant';
@@ -21,6 +21,8 @@ export default function AgentListPage() {
   const [role, setRole] = useState('all');
   const [savedOnly, setSavedOnly] = useState(false);
 
+  const coveredRoles = useMemo(() => new Set(agents.filter((agent) => savedIds.includes(agent.uuid)).map((agent) => agent.role?.displayName).filter(Boolean)).size, [agents, savedIds]);
+
   const filtered = useMemo(() => agents.filter((agent) => {
     const matchesName = agent.displayName.toLowerCase().includes(search.trim().toLowerCase());
     const matchesRole = role === 'all' || agent.role?.displayName === role;
@@ -40,8 +42,7 @@ export default function AgentListPage() {
           <div className="mt-6 flex flex-wrap gap-6 text-xs text-slate-400">
             <span><b className="font-display text-2xl text-white">{agents.length || '—'}</b><br />{text('เอเจนท์', 'Agents')}</span>
             <span><b className="font-display text-2xl text-white">{savedIds.length}</b><br />{text('บันทึกไว้', 'Saved')}</span>
-            <span><b className="font-display text-2xl text-white">5</b><br />{text('ตำแหน่งในทีม', 'Team roles')}</span>
-            <span className="flex items-center gap-1 self-center text-cyan-100/70"><Star size={13} /> {text('แสดงเอฟเฟกต์เมื่อชี้เมาส์', 'Hover to reveal agent effects')}</span>
+            <span><b className="font-display text-2xl text-white">{coveredRoles}/4</b><br />{text('ตำแหน่งที่ครอบคลุม', 'Roles covered')}</span>
           </div>
         </div>
       </section>
@@ -50,9 +51,9 @@ export default function AgentListPage() {
         <div className="mb-5 flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
           <div><div className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">Agent database / 01</div><h2 className="mt-1 font-display text-2xl font-bold text-white">{text('เลือกเอเจนท์ของคุณ', 'Choose your agent')}</h2><p className="mt-1 text-xs text-slate-500">{text('ค้นหาตามชื่อ เลือกตามตำแหน่ง หรือกรองเฉพาะตัวที่บันทึกไว้', 'Search by name, filter by role, or show saved agents only.')}</p></div>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <label className="relative min-w-0 sm:w-64"><Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={text('ค้นหาชื่อตัวละคร...', 'Search agents...')} className="w-full rounded-lg border border-cyan-200/15 bg-[#0d1728] py-2.5 pl-9 pr-3 text-sm text-white outline-none transition focus:border-cyan-200/60 focus:shadow-[0_0_16px_rgba(0,225,255,.12)]" /></label>
-            <label className="flex items-center gap-2 rounded-lg border border-cyan-200/15 bg-[#0d1728] px-3 py-2.5 text-sm text-slate-300"><SlidersHorizontal size={15} className="text-cyan-200/70" /><select value={role} onChange={(event) => setRole(event.target.value)} className="bg-transparent outline-none">{roles.map((item) => <option key={item.value} value={item.value} className="bg-[#101a2c]">{item.label}</option>)}</select></label>
-            <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-cyan-200/15 bg-[#0d1728] px-3 py-2.5 text-xs text-slate-300"><input type="checkbox" checked={savedOnly} onChange={(event) => setSavedOnly(event.target.checked)} className="accent-cyan-300" /> {text('เฉพาะที่บันทึก', 'Saved only')}</label>
+            <label className="relative min-w-0 sm:w-64"><Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={text('ค้นหาชื่อตัวละคร...', 'Search agents...')} className="w-full rounded-lg border border-cyan-200/15 bg-[#17181b] py-2.5 pl-9 pr-3 text-sm text-white outline-none transition focus:border-cyan-200/60 focus:shadow-[0_0_16px_rgba(255,70,85,.12)]" /></label>
+            <label className="flex items-center gap-2 rounded-lg border border-cyan-200/15 bg-[#17181b] px-3 py-2.5 text-sm text-slate-300"><SlidersHorizontal size={15} className="text-cyan-200/70" /><select value={role} onChange={(event) => setRole(event.target.value)} className="bg-transparent outline-none">{roles.map((item) => <option key={item.value} value={item.value} className="bg-[#1a1b1e]">{item.label}</option>)}</select></label>
+            <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-cyan-200/15 bg-[#17181b] px-3 py-2.5 text-xs text-slate-300"><input type="checkbox" checked={savedOnly} onChange={(event) => setSavedOnly(event.target.checked)} className="accent-cyan-300" /> {text('เฉพาะที่บันทึก', 'Saved only')}</label>
           </div>
         </div>
 

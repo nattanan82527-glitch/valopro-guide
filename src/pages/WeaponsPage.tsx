@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Crosshair, Play, RotateCcw, Search, Sparkles, X } from 'lucide-react';
 import { ErrorState, LoadingState } from '../components/ApiState';
 import { useWeapons } from '../hooks/useValorant';
@@ -35,7 +36,7 @@ function WeaponModal({ weapon, onClose }: { weapon: Weapon; onClose: () => void 
   const videoUrl = skin ? skinVideo(skin, chroma ?? undefined) : '';
   const reset = () => { setSkin(null); setChroma(null); setVideo(false); };
 
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm" onClick={onClose}>
       <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#ff4655]/30 bg-[#17181b] p-5 shadow-2xl" onClick={(event) => event.stopPropagation()}>
         <div className="flex items-start justify-between gap-3">
@@ -66,7 +67,8 @@ function WeaponModal({ weapon, onClose }: { weapon: Weapon; onClose: () => void 
         </div>}
         {stats && stats.damageRanges.length > 0 && <div className="mt-5"><h3 className="mb-2 font-display text-sm font-bold text-white">{text('ตารางความเสียหายตามระยะทาง (Damage Ranges)', 'Damage by range')}</h3><div className="overflow-hidden rounded-lg border border-white/10 text-center text-xs"><div className="grid grid-cols-4 bg-white/5 py-2 font-bold text-slate-300"><span>{text('ระยะทาง (เมตร)', 'Range (m)')}</span><span className="text-[#ff4655]">{text('หัว', 'Head')}</span><span>{text('ลำตัว', 'Body')}</span><span>{text('ขา', 'Leg')}</span></div>{stats.damageRanges.map((range) => <div key={range.rangeStartMeters} className="grid grid-cols-4 border-t border-white/5 py-2 text-slate-200"><span>{range.rangeStartMeters} - {range.rangeEndMeters}m</span><span className="font-bold text-[#ff4655]">{Math.round(range.headDamage)}</span><span>{Math.round(range.bodyDamage)}</span><span>{Math.round(range.legDamage)}</span></div>)}</div></div>}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

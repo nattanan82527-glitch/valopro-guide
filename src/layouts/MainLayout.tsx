@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { Crosshair, Heart, Languages, Menu, Users, Wallet, X, Radio } from 'lucide-react';
+import { Crosshair, Heart, Languages, Map, Menu, Users, X, Radio } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useLanguage } from '../i18n';
 
@@ -11,8 +11,8 @@ export default function MainLayout() {
   const links = [
     { to: '/', label: text('เอเจนท์', 'Agents'), icon: Crosshair, end: true },
     { to: '/pool', label: 'My Pool', icon: Heart },
+    { to: '/maps', label: text('จัดทีม / แผนที่', 'Team / Maps'), icon: Map },
     { to: '/weapons', label: text('คลังอาวุธ', 'Weapons'), icon: Crosshair },
-    { to: '/economy', label: text('เครดิต 12 รอบ', '12-Round Economy'), icon: Wallet },
     { to: '/about', label: text('เกี่ยวกับ', 'About'), icon: Users },
   ];
 
